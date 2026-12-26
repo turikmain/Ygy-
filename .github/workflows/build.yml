@@ -1,0 +1,38 @@
+
+name: Build TURIKBAAAY ADMIN ULTRA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Extract project
+        run: |
+          unzip -o "TURIKBAAAY_ADMIN_ULTRA_3_GITHUB_BUILD(1).zip" -d .
+          ls -la
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.5.1'
+
+      - name: Build Paper plugin
+        run: gradle build
+        working-directory: TURIKBAAAY_ADMIN_ULTRA_3/paper-plugin
+
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: TURIKBAAAY-PAPER
+          path: TURIKBAAAY_ADMIN_ULTRA_3/paper-plugin/build/libs/*.jar
